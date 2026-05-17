@@ -1,0 +1,34 @@
+[
+  {
+    "caseId": "TC-PAY-001",
+    "requirementId": "REQ-PAY-001",
+    "scenarioId": "SCN-PAY-001",
+    "title": "余额等于订单金额时支付成功",
+    "scenarioType": "边界",
+    "priority": "P0",
+    "riskTags": ["资金", "数据一致性", "核心链路"],
+    "preconditions": "用户U10001已登录，订单O202605170001归属用户U10001，订单状态=待支付，订单金额=99.99元，账户余额=99.99元",
+    "steps": [
+      "打开订单O202605170001的订单详情页",
+      "点击立即支付按钮",
+      "确认支付"
+    ],
+    "expectedResults": [
+      "订单详情页展示订单状态为待支付，立即支付按钮可点击",
+      "系统展示支付确认信息，金额为99.99元",
+      "支付成功，订单状态更新为已支付，账户余额更新为0.00元，生成一条唯一支付流水"
+    ],
+    "testData": {
+      "userId": "U10001",
+      "orderId": "O202605170001",
+      "orderAmount": 99.99,
+      "balance": 99.99,
+      "orderStatus": "待支付"
+    },
+    "designMethods": ["边界值", "回归测试"],
+    "traceability": {
+      "businessRule": ["BR-001", "BR-003", "BR-004"],
+      "historicalDefect": ["余额刚好等于订单金额时被误判为余额不足"]
+    }
+  }
+]
