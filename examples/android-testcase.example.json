@@ -1,0 +1,54 @@
+[
+  {
+    "caseId": "TC-ANDROID-PAY-001",
+    "requirementId": "REQ-PAY-001",
+    "scenarioId": "SCN-ANDROID-PAY-001",
+    "title": "Android 13 通知权限拒绝时支付成功结果在应用内可见",
+    "scenarioType": "权限",
+    "priority": "P1",
+    "riskTags": ["通知", "权限", "核心链路"],
+    "deviceContext": {
+      "platform": "Android",
+      "androidVersion": "13",
+      "brand": "Xiaomi",
+      "model": "Xiaomi 13",
+      "rom": "MIUI 14",
+      "screen": "2400x1080, 120Hz",
+      "network": "Wi-Fi",
+      "permissionState": {
+        "notification": "denied"
+      },
+      "systemState": {
+        "batterySaver": false,
+        "darkMode": false,
+        "fontScale": "1.0"
+      }
+    },
+    "androidDifference": "Android 13 通知权限被拒绝后，支付结果不能只依赖系统通知触达。",
+    "preconditions": "Xiaomi 13，Android 13，MIUI 14；应用已安装并登录用户U10001；通知权限=拒绝；订单O202605170001状态=待支付；账户余额=99.99元",
+    "steps": [
+      "打开订单O202605170001的订单详情页",
+      "点击立即支付按钮",
+      "完成支付确认",
+      "返回应用首页"
+    ],
+    "expectedResults": [
+      "订单详情页展示立即支付按钮且可点击",
+      "系统进入支付确认流程，金额展示为99.99元",
+      "支付成功后订单状态更新为已支付，应用内展示支付成功结果页或站内消息",
+      "系统通知栏不出现支付结果通知，应用不崩溃，日志无通知权限异常导致的错误"
+    ],
+    "testData": {
+      "userId": "U10001",
+      "orderId": "O202605170001",
+      "orderAmount": 99.99,
+      "notificationPermission": "denied"
+    },
+    "designMethods": ["权限矩阵", "回归测试"],
+    "tags": ["Android 13", "MIUI", "通知权限"],
+    "traceability": {
+      "businessRule": ["支付成功必须有可感知结果反馈"],
+      "historicalDefect": ["Android 13 未授权通知权限时支付结果无任何反馈"]
+    }
+  }
+]

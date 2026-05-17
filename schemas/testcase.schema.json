@@ -57,6 +57,60 @@
         },
         "uniqueItems": true
       },
+      "deviceContext": {
+        "type": "object",
+        "description": "Optional device profile for mobile or device-specific test cases.",
+        "additionalProperties": true,
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": ["Android", "iOS", "Web", "Desktop", "Other"]
+          },
+          "androidVersion": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "rom": {
+            "type": "string"
+          },
+          "screen": {
+            "type": "string"
+          },
+          "network": {
+            "type": "string"
+          },
+          "permissionState": {
+            "type": "object",
+            "additionalProperties": {
+              "type": ["string", "boolean", "null"]
+            }
+          },
+          "systemState": {
+            "type": "object",
+            "additionalProperties": {
+              "type": ["string", "number", "integer", "boolean", "null"]
+            }
+          }
+        }
+      },
+      "androidDifference": {
+        "type": "string",
+        "description": "Android-specific difference or risk covered by this case.",
+        "minLength": 1
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uniqueItems": true
+      },
       "preconditions": {
         "type": "string",
         "minLength": 1

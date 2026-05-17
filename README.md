@@ -24,12 +24,15 @@
 │  ├─ 04-review.md
 │  ├─ 05-scoring.md
 │  ├─ 06-arbitration.md
-│  └─ 07-defect-feedback.md
+│  ├─ 07-defect-feedback.md
+│  └─ 08-android-device-differential-testing.md
 ├─ schemas/
 │  └─ testcase.schema.json
 ├─ examples/
 │  ├─ context-package.example.md
-│  └─ testcase.example.json
+│  ├─ testcase.example.json
+│  ├─ android-device-matrix.example.md
+│  └─ android-testcase.example.json
 ├─ .gitignore
 └─ LICENSE
 ```
@@ -43,6 +46,17 @@
 5. 使用评审、评分、仲裁和缺陷反哺 prompt 形成质量闭环。
 
 完整方法论见 [docs/ai-testcase-prompt-workflow.md](docs/ai-testcase-prompt-workflow.md)。
+
+## Android 设备差异化测试
+
+如果要针对 Android 设备做兼容性和差异化测试，建议在通用业务用例生成后追加一轮 Android 专用生成：
+
+1. 准备 Android 设备矩阵，可参考 [examples/android-device-matrix.example.md](examples/android-device-matrix.example.md)。
+2. 使用 [prompts/08-android-device-differential-testing.md](prompts/08-android-device-differential-testing.md) 生成 Android 差异化补充用例。
+3. 将输出与通用用例按 `requirementId`、`scenarioId` 和 `androidDifference` 去重合并。
+4. 对支付、登录、权限、上传、推送、定位等高风险链路进行人工复核。
+
+详细说明见 [docs/android-device-testing-prompt-optimization.md](docs/android-device-testing-prompt-optimization.md)，示例用例见 [examples/android-testcase.example.json](examples/android-testcase.example.json)。
 
 ## 推荐流程
 
@@ -70,6 +84,12 @@
 - 测试数据给出具体值
 - 能标注设计方法、风险标签和追溯信息
 - 不依赖其他用例执行顺序
+
+Android 差异化用例还应补充：
+
+- `deviceContext`：品牌、型号、Android 版本、ROM、屏幕、网络、权限和系统状态
+- `androidDifference`：该用例覆盖的 Android 差异风险
+- `tags`：Android 版本、厂商 ROM、权限状态、人工验证等标签
 
 ## License
 
